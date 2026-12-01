@@ -216,3 +216,4 @@ Run the automated Razorpay payment gateway test suite:
 node server/test-razorpay-payment-gateway.js
 ```
 The test suite validates cryptographic signatures, price tampering prevention, cross-tenant isolation, duplicate callback idempotency, webhook deduplication, and entitlement limits.
+VBAC83
