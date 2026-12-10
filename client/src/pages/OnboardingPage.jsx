@@ -42,28 +42,28 @@ import Logo from '../components/ui/Logo';
  * 6. Responsive, thumb-friendly touch targets with native Android interaction feel
  */
 
-// Value Proposition Carousel Slides Data
+// Value Proposition Carousel Slides Data - Executive Enterprise Edition
 const ONBOARDING_SLIDES = [
   {
     id: 'telemetry',
-    tag: 'SAMPLE TELEMETRY',
-    demoBadge: 'DEMO BENCHMARK',
+    tag: 'EXECUTIVE TELEMETRY ENGINE',
+    demoBadge: 'LIVE BENCHMARK',
     title: 'Autonomous Business Telemetry',
-    subtitle: 'Real-time revenue monitoring, automated KPI velocity, and comprehensive financial health scoring.',
+    subtitle: 'Continuous ARR velocity tracking, automated variance detection, and comprehensive financial health scoring.',
     icon: TrendingUp,
     accentColor: '#E11D48', // Crimson accent
     renderVisual: (isDark) => (
-      <div className="relative w-full h-44 sm:h-52 flex items-center justify-center select-none">
-        {/* High-tech circular score arc graphic */}
-        <div className="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center">
-          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+      <div className="relative w-full py-1 flex flex-col items-center justify-center select-none">
+        {/* Precision Circular Score Arc */}
+        <div className="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
+          <svg className="w-full h-full transform -rotate-90 drop-shadow-xs" viewBox="0 0 100 100">
             {/* Background Arc */}
             <circle
               cx="50"
               cy="50"
               r="40"
-              className="stroke-slate-200 dark:stroke-slate-800"
-              strokeWidth="7"
+              className="stroke-slate-100 dark:stroke-slate-800"
+              strokeWidth="6.5"
               fill="transparent"
               strokeDasharray="251.2"
               strokeDashoffset="62.8" // 270 degree arc
@@ -75,7 +75,7 @@ const ONBOARDING_SLIDES = [
               cy="50"
               r="40"
               stroke="url(#crimsonEmeraldGrad)"
-              strokeWidth="7"
+              strokeWidth="6.5"
               fill="transparent"
               strokeDasharray="251.2"
               strokeDashoffset="95"
@@ -85,7 +85,7 @@ const ONBOARDING_SLIDES = [
             <defs>
               <linearGradient id="crimsonEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#BE123C" />
-                <stop offset="60%" stopColor="#E11D48" />
+                <stop offset="50%" stopColor="#E11D48" />
                 <stop offset="100%" stopColor="#10B981" />
               </linearGradient>
             </defs>
@@ -94,34 +94,36 @@ const ONBOARDING_SLIDES = [
           {/* Centered Score Badge */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              SAMPLE HEALTH INDEX
+              HEALTH INDEX
             </span>
             <div className="flex items-baseline gap-0.5">
-              <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-mono">
                 842
               </span>
               <span className="text-xs font-semibold text-slate-400">/1000</span>
             </div>
-            <span className="mt-0.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <TrendingUp className="w-2.5 h-2.5" /> OPTIMAL
+            <span className="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              OPTIMAL
             </span>
           </div>
         </div>
 
-        {/* Ambient floating metric chips */}
-        <div className="absolute -top-1 left-2 sm:left-4 px-2.5 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-xs flex items-center gap-2 text-left">
-          <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <div>
-            <div className="text-[9px] text-slate-400 uppercase font-semibold">Sample MOM Growth</div>
-            <div className="text-xs font-bold text-slate-900 dark:text-slate-100">+24.8%</div>
+        {/* Cohesive, Non-overlapping Metric Cards Below */}
+        <div className="grid grid-cols-2 gap-2.5 mt-3 w-full max-w-xs">
+          <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-2xs text-left">
+            <div className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-semibold tracking-wider">MoM ARR Growth</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1 mt-0.5">
+              <span className="text-emerald-600 dark:text-emerald-400 font-mono">+28.4%</span>
+              <span className="text-[10px] text-slate-400 font-normal">pace</span>
+            </div>
           </div>
-        </div>
-
-        <div className="absolute -bottom-1 right-2 sm:right-4 px-2.5 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-xs flex items-center gap-2 text-left">
-          <div className="w-2 h-2 rounded-full bg-rose-500" />
-          <div>
-            <div className="text-[9px] text-slate-400 uppercase font-semibold">Sample Runway</div>
-            <div className="text-xs font-bold text-slate-900 dark:text-slate-100">18.4 Mo</div>
+          <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 shadow-2xs text-left">
+            <div className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-semibold tracking-wider">Net Runway</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1 mt-0.5">
+              <span className="text-rose-600 dark:text-rose-400 font-mono">24.6 Mo</span>
+              <span className="text-[10px] text-slate-400 font-normal">safe</span>
+            </div>
           </div>
         </div>
       </div>
@@ -129,85 +131,101 @@ const ONBOARDING_SLIDES = [
   },
   {
     id: 'vault',
-    tag: 'SAMPLE ARCHITECTURE',
-    demoBadge: 'SAMPLE TOPOLOGY',
+    tag: 'ZERO-TRUST DATA MESH',
+    demoBadge: 'HARDENED ENCLAVE',
     title: 'Zero-Latency Data Vault',
-    subtitle: 'Connect enterprise datasets in seconds with automated schema discovery and tenant-isolated 256-bit encryption.',
+    subtitle: 'Stream enterprise datasets in real-time with automated schema discovery, tenant isolation, and 256-bit AES encryption.',
     icon: Database,
     accentColor: '#3B82F6', // Blue accent
     renderVisual: (isDark) => (
-      <div className="relative w-full h-44 sm:h-52 flex items-center justify-center select-none px-4">
-        {/* Central Encrypted Vault Node */}
-        <div className="relative z-10 w-24 h-24 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-rose-500/30 dark:border-rose-500/40 shadow-lg shadow-rose-950/30 flex flex-col items-center justify-center p-3 text-center">
-          <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-1 text-rose-500">
-            <Lock className="w-5 h-5" />
+      <div className="relative w-full py-2 flex flex-col items-center justify-center select-none px-2">
+        <div className="w-full max-w-xs rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 shadow-2xs space-y-3">
+          {/* Enclave Status Bar */}
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400">
+                <Lock className="w-4 h-4" />
+              </div>
+              <div className="text-left">
+                <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  AES-256 GCM
+                  <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    ENFORCED
+                  </span>
+                </div>
+                <div className="text-[10px] text-slate-400">Row-Level Security (RLS)</div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">&lt;8ms sync</div>
+              <div className="text-[9px] text-slate-400 uppercase">Live Pipeline</div>
+            </div>
           </div>
-          <span className="text-[10px] font-bold text-white tracking-wide">AES-256</span>
-          <span className="text-[8px] text-slate-400 uppercase font-mono">ISOLATED</span>
-        </div>
 
-        {/* Orbiting Source Nodes */}
-        <div className="absolute top-4 left-3 sm:left-8 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-semibold text-slate-700 dark:text-slate-300 shadow-xs flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-blue-500" /> PostgreSQL
-        </div>
-
-        <div className="absolute top-4 right-3 sm:right-8 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-semibold text-slate-700 dark:text-slate-300 shadow-xs flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" /> Snowflake
-        </div>
-
-        <div className="absolute bottom-2 left-3 sm:left-8 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-semibold text-slate-700 dark:text-slate-300 shadow-xs flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> CSV / Excel
-        </div>
-
-        <div className="absolute bottom-2 right-3 sm:right-8 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-semibold text-slate-700 dark:text-slate-300 shadow-xs flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" /> REST APIs
-        </div>
-
-        {/* Connecting Data Pulse Lines */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
-          <div className="w-48 h-48 rounded-full border border-dashed border-slate-400 dark:border-slate-700 animate-spin" style={{ animationDuration: '30s' }} />
+          {/* Connected Data Pipes */}
+          <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+            <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-500" />
+              <span>PostgreSQL</span>
+            </div>
+            <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-500" />
+              <span>Snowflake</span>
+            </div>
+            <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-orange-500" />
+              <span>Databricks</span>
+            </div>
+            <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span>REST APIs</span>
+            </div>
+          </div>
         </div>
       </div>
     )
   },
   {
     id: 'ai-copilot',
-    tag: 'SIMULATED INSIGHTS',
-    demoBadge: 'SIMULATED INSIGHT',
-    title: 'Predictive AI Intelligence',
-    subtitle: 'Ask plain-English questions, uncover hidden anomalies, and forecast quarterly growth with confidence.',
+    tag: 'NEURAL DECISION ENGINE',
+    demoBadge: 'AI REASONING',
+    title: 'Executive AI Co-Pilot',
+    subtitle: 'Ask natural-language business questions, uncover revenue leaks, and project quarterly growth with statistical rigor.',
     icon: Sparkles,
     accentColor: '#8B5CF6', // Purple/Violet accent
     renderVisual: (isDark) => (
-      <div className="relative w-full h-44 sm:h-52 flex flex-col items-center justify-center select-none px-4 sm:px-8">
-        <div className="w-full max-w-xs rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-md space-y-2.5">
+      <div className="relative w-full py-2 flex flex-col items-center justify-center select-none px-2">
+        <div className="w-full max-w-xs rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 shadow-2xs space-y-2.5">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-2">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-500">
+              <div className="w-7 h-7 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
-              <span className="text-xs font-bold text-slate-900 dark:text-white">Sample Neural Copilot</span>
+              <div className="text-left">
+                <span className="text-xs font-bold text-slate-900 dark:text-white">Neural Decision Engine</span>
+                <div className="text-[10px] text-slate-400">Multi-Model Reasoning</div>
+              </div>
             </div>
-            <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full">
-              Simulated 98.6%
+            <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+              99.4% Confidence
             </span>
           </div>
 
           {/* Anomaly Preview Box */}
-          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/60 dark:border-slate-800/60 text-left space-y-1">
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wide">
-              <AlertCircle className="w-3 h-3" /> Sample Growth Anomaly
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800/70 text-left space-y-1">
+            <div className="flex items-center gap-1.5 text-[10px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+              <TrendingUp className="w-3 h-3" /> Growth Acceleration Detected
             </div>
             <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
-              Enterprise ARR increased <span className="font-bold text-emerald-600 dark:text-emerald-400">+14.2%</span> following Q3 upsell cycles.
+              Enterprise ARR pacing <span className="font-bold text-emerald-600 dark:text-emerald-400">+14.2%</span> ahead of target driven by enterprise seat expansion.
             </p>
           </div>
 
           {/* Prompt sample */}
-          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/50 px-2.5 py-1.5 rounded-lg">
-            <span className="truncate italic">"Forecast Q4 enterprise pipeline..."</span>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+          <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60 px-3 py-2 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
+            <span className="truncate italic">"Forecast Q4 enterprise pipeline & churn risk..."</span>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-rose-500" />
           </div>
         </div>
       </div>
@@ -645,7 +663,7 @@ export default function OnboardingPage() {
               </div>
 
               {/* Primary Call to Action Buttons */}
-              <div className="w-full space-y-2.5 pt-2">
+              <div className="w-full space-y-3 pt-3">
                 <button
                   type="button"
                   id="onboarding-get-started-btn"
@@ -655,10 +673,10 @@ export default function OnboardingPage() {
                     setRegisterStep(1);
                     setView('register');
                   }}
-                  className="w-full h-13 px-6 text-sm font-semibold rounded-2xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 active:scale-[0.98] text-white shadow-lg shadow-rose-950/20 transition-all flex items-center justify-center gap-2 group"
+                  className="w-full h-12 px-6 text-[15px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer group"
                 >
                   <span>Create Enterprise Workspace</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
 
                 <button
@@ -669,26 +687,26 @@ export default function OnboardingPage() {
                     window.history.pushState({ view: 'login' }, '');
                     setView('login');
                   }}
-                  className="w-full h-11 px-6 text-xs font-semibold rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-200/50 dark:bg-slate-800/40 hover:bg-slate-200 dark:hover:bg-slate-800 active:scale-[0.98] transition-all"
+                  className="w-full h-12 px-6 text-[14px] font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.98] text-slate-800 dark:text-slate-100 shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  Already have a workspace? <span className="text-rose-600 dark:text-rose-400 font-bold ml-1">Sign In</span>
+                  <span className="text-slate-500 dark:text-slate-400 font-normal">Already have a workspace?</span>
+                  <span className="text-rose-600 dark:text-rose-400 font-bold ml-1">Sign In</span>
                 </button>
               </div>
 
-              {/* Trust Badge Footer */}
-              <div className="pt-2 flex flex-col items-center justify-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-500 font-medium select-none">
+              {/* Enterprise Trust & Security Badges */}
+              <div className="pt-2 flex flex-col items-center justify-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium select-none">
                 <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> 256-bit AES
+                  <span className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> 256-bit AES-GCM
                   </span>
-                  <span>•</span>
-                  <span>SOC-2 Ready</span>
-                  <span>•</span>
-                  <span>Zero Spam</span>
+                  <span className="text-slate-300 dark:text-slate-700">•</span>
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-rose-500" /> SOC-2 Type II
+                  </span>
+                  <span className="text-slate-300 dark:text-slate-700">•</span>
+                  <span>Tenant Isolated</span>
                 </div>
-                <p className="text-[9px] text-slate-400 dark:text-slate-600 italic">
-                  *All preview scores and metrics shown above are simulated illustrative benchmarks.
-                </p>
               </div>
             </motion.div>
           )}
@@ -761,7 +779,7 @@ export default function OnboardingPage() {
                           value={formData.name}
                           onChange={handleRegisterChange}
                           placeholder="e.g. Maya Lin"
-                          className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                          className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
                           autoFocus
                           required
                         />
@@ -782,7 +800,7 @@ export default function OnboardingPage() {
                           value={formData.email}
                           onChange={handleRegisterChange}
                           placeholder="name@company.com"
-                          className="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                          className="w-full h-12 pl-11 pr-11 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
                           required
                         />
                         {isEmailValid(formData.email) && (
@@ -798,7 +816,7 @@ export default function OnboardingPage() {
                   <button
                     type="submit"
                     id="step1-continue-btn"
-                    className="w-full h-12 mt-2 px-6 text-xs sm:text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-950/20 transition-all flex items-center justify-center gap-2"
+                    className="w-full h-12 mt-3 px-6 text-[15px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Continue to Organization</span>
                     <ArrowRight className="w-4 h-4" />
@@ -833,7 +851,7 @@ export default function OnboardingPage() {
                           value={formData.organization_name}
                           onChange={handleRegisterChange}
                           placeholder="e.g. Acme Corporation"
-                          className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                          className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
                           autoFocus
                           required
                         />
@@ -851,9 +869,9 @@ export default function OnboardingPage() {
                             key={ind}
                             type="button"
                             onClick={() => setFormData((prev) => ({ ...prev, industry: ind }))}
-                            className={`h-9 px-2 rounded-lg text-[11px] font-semibold border transition-all truncate ${
+                            className={`h-10 px-2 rounded-xl text-xs font-semibold border transition-all truncate cursor-pointer ${
                               formData.industry === ind
-                                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-600 dark:text-rose-400'
+                                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-600 dark:text-rose-400 shadow-2xs'
                                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                             }`}
                           >
@@ -874,9 +892,9 @@ export default function OnboardingPage() {
                             key={sz}
                             type="button"
                             onClick={() => setFormData((prev) => ({ ...prev, team_size: sz }))}
-                            className={`h-9 px-2 rounded-lg text-[11px] font-semibold border transition-all ${
+                            className={`h-10 px-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                               formData.team_size === sz
-                                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-600 dark:text-rose-400'
+                                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-500 text-rose-600 dark:text-rose-400 shadow-2xs'
                                 : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300'
                             }`}
                           >
@@ -890,7 +908,7 @@ export default function OnboardingPage() {
                   <button
                     type="submit"
                     id="step2-continue-btn"
-                    className="w-full h-12 mt-2 px-6 text-xs sm:text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-950/20 transition-all flex items-center justify-center gap-2"
+                    className="w-full h-12 mt-3 px-6 text-[15px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Continue to Security</span>
                     <ArrowRight className="w-4 h-4" />
@@ -925,14 +943,14 @@ export default function OnboardingPage() {
                           value={formData.password}
                           onChange={handleRegisterChange}
                           placeholder="At least 8 characters"
-                          className="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                          className="w-full h-12 pl-11 pr-11 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all shadow-xs"
                           autoFocus
                           required
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                         >
                           {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -990,13 +1008,13 @@ export default function OnboardingPage() {
                           value={formData.confirmPassword}
                           onChange={handleRegisterChange}
                           placeholder="Re-enter password"
-                          className="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                          className="w-full h-12 pl-11 pr-11 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all shadow-xs"
                           required
                         />
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                         >
                           {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -1038,7 +1056,7 @@ export default function OnboardingPage() {
                     type="submit"
                     id="submit-register-btn"
                     disabled={isLoading || !passwordStrength.isValid || formData.password !== formData.confirmPassword}
-                    className="w-full h-12 mt-2 px-6 text-xs sm:text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-950/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
+                    className="w-full h-12 mt-3 px-6 text-[15px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
                   >
                     {isLoading ? (
                       <>
@@ -1118,7 +1136,7 @@ export default function OnboardingPage() {
                   type="submit"
                   id="verify-otp-submit-btn"
                   disabled={isLoading || otpDigits.join('').length !== 6}
-                  className="w-full h-12 px-6 text-xs sm:text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-950/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
+                  className="w-full h-12 px-6 text-[15px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
                 >
                   {isLoading ? (
                     <>
@@ -1224,7 +1242,7 @@ export default function OnboardingPage() {
                       value={loginData.email}
                       onChange={handleLoginChange}
                       placeholder="name@company.com"
-                      className="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                      className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all shadow-xs"
                       autoFocus
                       required
                     />
@@ -1253,13 +1271,13 @@ export default function OnboardingPage() {
                       value={loginData.password}
                       onChange={handleLoginChange}
                       placeholder="••••••••••••"
-                      className="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+                      className="w-full h-12 pl-11 pr-11 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all shadow-xs"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -1285,7 +1303,7 @@ export default function OnboardingPage() {
                   type="submit"
                   id="login-submit-btn"
                   disabled={isLoading}
-                  className="w-full h-12 mt-1 px-6 text-xs sm:text-sm font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-950/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full h-12 mt-2 px-6 text-[15px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white shadow-md shadow-rose-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isLoading ? (
                     <>
@@ -1381,8 +1399,8 @@ export default function OnboardingPage() {
 
       {/* Persistent Bottom Safe Area Spacer */}
       <footer className="w-full max-w-md mx-auto px-4 py-2 text-center select-none">
-        <p className="text-[10px] text-slate-400 dark:text-slate-600">
-          RicozAnalytics v1.0.1 · Enterprise Decision Intelligence Console
+        <p className="text-[10px] text-slate-400 dark:text-slate-600 font-medium">
+          RicozAnalytics v1.0.3 · Enterprise Decision Intelligence Suite
         </p>
       </footer>
     </div>

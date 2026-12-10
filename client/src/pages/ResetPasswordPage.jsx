@@ -146,9 +146,9 @@ export default function ResetPasswordPage() {
                         setPassword(e.target.value);
                         if (error) setError('');
                       }}
-                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2 pl-9 pr-3.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600"
+                      className="w-full h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-11 pr-4 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600 shadow-xs"
                     />
-                    <Lock className="h-4 w-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+                    <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -169,26 +169,26 @@ export default function ResetPasswordPage() {
                         setConfirmPassword(e.target.value);
                         if (error) setError('');
                       }}
-                      className="w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 py-2 pl-9 pr-3.5 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600"
+                      className="w-full h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-11 pr-4 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600 shadow-xs"
                     />
-                    <KeyRound className="h-4 w-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+                    <KeyRound className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isLoading || Boolean(error && (error.includes('expired') || error.includes('Missing')))}
-                  className="w-full inline-flex items-center justify-center rounded-lg bg-rose-600 py-2.5 px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-600 focus:ring-offset-2 disabled:opacity-50 cursor-pointer"
+                  className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] px-6 text-[15px] font-semibold text-white shadow-md shadow-rose-600/25 transition-all disabled:opacity-50 cursor-pointer"
                 >
                   {isLoading ? (
                     <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Updating password...
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Updating password...</span>
                     </>
                   ) : (
                     <>
-                      Confirm & Update Password
-                      <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                      <span>Confirm & Update Password</span>
+                      <ArrowRight className="h-4 w-4" />
                     </>
                   )}
                 </button>

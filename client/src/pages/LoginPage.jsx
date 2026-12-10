@@ -144,9 +144,10 @@ export default function LoginPage() {
                   type="button"
                   id="register-redirect-btn"
                   onClick={() => navigate(`/register?email=${encodeURIComponent(unregisteredEmail)}`, { state: { email: unregisteredEmail } })}
-                  className="w-full inline-flex items-center justify-center gap-2 h-11 px-4 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-98 text-white transition-all shadow-xs"
+                  className="w-full inline-flex items-center justify-center gap-2 h-12 px-6 text-[14px] font-semibold rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] text-white transition-all shadow-md shadow-rose-600/25 cursor-pointer"
                 >
-                  Register to Create Workspace &rarr;
+                  <span>Register to Create Workspace</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -190,7 +191,7 @@ export default function LoginPage() {
                 placeholder="name@company.com"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600"
+                className="w-full h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600 shadow-xs"
               />
             </div>
 
@@ -216,7 +217,7 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full h-11 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-4 pr-11 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600"
+                  className="w-full h-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 pl-4 pr-11 text-sm font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition hover:border-slate-300 dark:hover:border-slate-600 focus:border-rose-600 focus:outline-none focus:ring-1 focus:ring-rose-600 shadow-xs"
                 />
                 <button
                   type="button"
@@ -234,7 +235,7 @@ export default function LoginPage() {
               type="submit"
               disabled={isLoading}
               id="login-submit-btn"
-              className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-98 py-3 px-4 text-sm font-semibold text-white shadow-xs transition disabled:opacity-50 mt-2 cursor-pointer"
+              className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 via-rose-600 to-[#E11D48] hover:from-rose-700 hover:to-[#BE123C] active:scale-[0.98] px-6 text-[15px] font-semibold text-white shadow-md shadow-rose-600/25 transition-all disabled:opacity-50 mt-2 cursor-pointer"
             >
               {isLoading ? (
                 <>
