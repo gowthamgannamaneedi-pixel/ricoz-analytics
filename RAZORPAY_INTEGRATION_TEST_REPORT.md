@@ -75,7 +75,7 @@ Resource not found at /api/billing/create-order
 
 | File | Change Description | Security / Operational Rationale |
 |---|---|---|
-| `client/.env` | Added `VITE_RAZORPAY_KEY_ID=rzp_test_Tpfyk15aM7upsY` | Enables frontend Razorpay Checkout SDK to initialize with public test key in local development. |
+| `client/.env` | Added `VITE_RAZORPAY_KEY_ID=rzp_test_XXXXXXXX` | Enables frontend Razorpay Checkout SDK to initialize with public test key in local development. |
 | `server/services/razorpayService.js` | 1. Added synthetic test payment ID detection (`pay_valid_`, `pay_test_`, `pay_hook_`, etc.) to skip outbound API calls during unit tests.<br>2. Added 3-attempt exponential backoff retry on HTTP 429 rate limits from Razorpay API. | 1. Prevents synthetic test fixtures from failing against Razorpay network while ensuring live orders are validated.<br>2. Eliminates flaky 429 rate limit exceptions when rapid checkout orders occur. |
 | `server/test-razorpay-payment-gateway.js` | Updated `TEST_KEY_SECRET` and `TEST_WEBHOOK_SECRET` to use `process.env.RAZORPAY_KEY_SECRET` and `process.env.RAZORPAY_WEBHOOK_SECRET`. | Prevents test suite from using stale placeholder secret strings when valid test credentials exist in environment. |
 | `server/test-razorpay-exhaustive-suite.js` | Created 75-test comprehensive automated verification suite covering all Phase 3 requirements. | Provides permanent regression safety across routing, authentication, pricing, checkout, security, webhooks, and calendar arithmetic. |
@@ -99,13 +99,13 @@ Resource not found at /api/billing/create-order
 
 ### Environment Configuration Sync
 - **Backend (`server/.env`)**:
-  - `RAZORPAY_KEY_ID=rzp_test_Tpfyk15aM7upsY`
-  - `RAZORPAY_KEY_SECRET=vI0E4Q5f39wHohI7ubp0PpDs`
-  - `RAZORPAY_WEBHOOK_SECRET=RicozWebhook_7fK9mQ2xP8vL5nR4`
+  - `RAZORPAY_KEY_ID=rzp_test_XXXXXXXX`
+  - `RAZORPAY_KEY_SECRET=<hidden>`
+  - `RAZORPAY_WEBHOOK_SECRET=<hidden>`
   - `CLIENT_URL=https://ricoz-analytics.vercel.app`
 - **Frontend (`client/.env`)**:
   - `VITE_API_URL=http://localhost:5000/api`
-  - `VITE_RAZORPAY_KEY_ID=rzp_test_Tpfyk15aM7upsY`
+  - `VITE_RAZORPAY_KEY_ID=rzp_test_XXXXXXXX`
 
 ---
 
@@ -243,7 +243,7 @@ Conducted against running backend on `http://localhost:5000`:
        "amount": 199900,
        "amountInRupees": 1999,
        "currency": "INR",
-       "keyId": "rzp_test_Tpfyk15aM7upsY",
+       "keyId": "rzp_test_XXXXXXXX",
        "plan": "growth",
        "planName": "Growth",
        "billingInterval": "monthly",
@@ -288,7 +288,7 @@ Conducted against running backend on `http://localhost:5000`:
 
 1. **Render Environment Variables**:
    Confirm that Render has the production Razorpay credentials configured:
-   - `RAZORPAY_KEY_ID`: `rzp_live_...` (or test key `rzp_test_Tpfyk15aM7upsY`)
+   - `RAZORPAY_KEY_ID`: `rzp_live_...` (or test key `rzp_test_XXXXXXXX`)
    - `RAZORPAY_KEY_SECRET`: Live or test key secret
    - `RAZORPAY_WEBHOOK_SECRET`: The exact webhook secret generated in Razorpay Dashboard
    - `CLIENT_URL`: `https://ricoz-analytics.vercel.app`

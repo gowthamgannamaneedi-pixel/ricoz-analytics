@@ -31,8 +31,8 @@ const RazorpayWebhookEventModel = require('./models/razorpayWebhookEventModel');
 const subscriptionService = require('./services/subscriptionService');
 
 const PORT = 5093;
-const TEST_WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || 'RicozWebhook_7fK9mQ2xP8vL5nR4';
-const TEST_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'vI0E4Q5f39wHohI7ubp0PpDs';
+const TEST_WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || 'test-only-webhook-secret';
+const TEST_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'test-only-key-secret';
 
 let server;
 
