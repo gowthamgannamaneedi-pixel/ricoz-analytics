@@ -914,13 +914,12 @@ export default function ExecutiveDashboard({
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 4. ROW 2B: SALES BY CHANNEL (FIT TO CONTENT) & TOP PERFORMING       */}
-      {/*    PRODUCTS                                                         */}
+      {/* 4. ROW 2B: SALES BY CHANNEL & TOP PERFORMING PRODUCTS (EQUAL GRID)  */}
       {/* ─────────────────────────────────────────────────────────────────── */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* LEFT COLUMN: 4 COLS (Revenue / Sales by Channel - Fit Height) */}
-        <div className="lg:col-span-4 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] self-start">
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        {/* LEFT COLUMN: Sales by Channel */}
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between h-full">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F3] dark:bg-[#2B0B1B] text-[#D91542] dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
                 <Network className="h-4 w-4" />
@@ -946,20 +945,20 @@ export default function ExecutiveDashboard({
           </div>
 
           {channelData.length === 0 ? (
-            <div className="py-10 flex items-center justify-center text-center text-slate-400 dark:text-slate-500 text-sm">
+            <div className="py-10 flex-1 flex items-center justify-center text-center text-slate-400 dark:text-slate-500 text-sm">
               No channel breakdown available for this dataset.
             </div>
           ) : (
-            <div className="mt-3 flex flex-col items-center">
-              <div className="relative flex items-center justify-center h-44 w-44 sm:h-48 sm:w-48 shrink-0 mx-auto">
+            <div className="my-auto pt-3 flex flex-col items-center w-full">
+              <div className="relative flex items-center justify-center h-40 w-40 sm:h-44 sm:w-44 shrink-0 mx-auto">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
                       data={channelData}
                       cx="50%"
                       cy="50%"
-                      innerRadius={54}
-                      outerRadius={78}
+                      innerRadius={52}
+                      outerRadius={74}
                       paddingAngle={2.5}
                       dataKey="value"
                     >
@@ -970,7 +969,7 @@ export default function ExecutiveDashboard({
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                  <span className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 font-sans tracking-tight">
+                  <span className="text-lg font-black text-slate-900 dark:text-slate-100 font-sans tracking-tight">
                     {kpiData?.totalSales !== undefined && kpiData?.totalSales !== null
                       ? formatCurrency(kpiData.totalSales)
                       : '₹57.9L'}
@@ -979,7 +978,7 @@ export default function ExecutiveDashboard({
                 </div>
               </div>
 
-              <div className="space-y-2 w-full mt-3">
+              <div className="space-y-1.5 w-full mt-3">
                 {channelData.map(c => (
                   <div
                     key={c.name}
@@ -1006,18 +1005,18 @@ export default function ExecutiveDashboard({
           )}
         </div>
 
-        {/* RIGHT COLUMN: 8 COLS (Top Performing Products Card) */}
-        <div className="lg:col-span-8 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xs">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2B0B1B] text-rose-600 dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
+        {/* RIGHT COLUMN: Top Performing Products (Matched Equal Width & Height) */}
+        <div className="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between h-full">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2B0B1B] text-rose-600 dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
                 <Package className="h-4 w-4" />
               </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight truncate">
                   Top Performing Products
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                   Revenue by product category.
                 </p>
               </div>
@@ -1025,7 +1024,7 @@ export default function ExecutiveDashboard({
             <button
               type="button"
               onClick={() => navigate('/datasets')}
-              className="rz-btn-view-details"
+              className="rz-btn-view-details shrink-0 whitespace-nowrap"
               title="View product performance in datasets"
             >
               <span>View Details</span>
@@ -1033,19 +1032,19 @@ export default function ExecutiveDashboard({
             </button>
           </div>
 
-          <div className="mt-3 overflow-x-auto">
+          <div className="my-auto pt-3 overflow-x-auto w-full">
             {productsData.length === 0 ? (
-              <div className="py-6 text-center text-slate-400 dark:text-slate-500 text-sm">
+              <div className="py-10 text-center text-slate-400 dark:text-slate-500 text-sm">
                 No product performance data available.
               </div>
             ) : (
               <table className="w-full text-left text-xs min-w-[320px]">
                 <thead>
                   <tr className="border-b border-slate-100 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                    <th className="pb-2">PRODUCT</th>
-                    <th className="pb-2 text-right">REVENUE</th>
-                    <th className="pb-2 text-right">ORDERS</th>
-                    <th className="pb-2 text-right">SHARES</th>
+                    <th className="pb-2.5">PRODUCT</th>
+                    <th className="pb-2.5 text-right">REVENUE</th>
+                    <th className="pb-2.5 text-right">ORDERS</th>
+                    <th className="pb-2.5 text-right">SHARES</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -1053,19 +1052,19 @@ export default function ExecutiveDashboard({
                     const sharePct = parseFloat(row.percentage) || 25;
                     return (
                       <tr key={row.product || idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                        <td className="py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                        <td className="py-3 text-xs font-semibold text-slate-800 dark:text-slate-200">
                           <div className="flex items-center gap-2">
-                            <span className="w-1 h-3 rounded-full bg-rose-600 shrink-0" />
-                            <span className="truncate max-w-[160px] sm:max-w-[240px]">{row.product}</span>
+                            <span className="w-1 h-3.5 rounded-full bg-rose-600 shrink-0" />
+                            <span className="truncate max-w-[140px] sm:max-w-[200px]">{row.product}</span>
                           </div>
                         </td>
-                        <td className="py-2.5 text-right font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
+                        <td className="py-3 text-right font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
                           {formatCurrency(row.revenue)}
                         </td>
-                        <td className="py-2.5 text-right font-mono text-slate-600 dark:text-slate-400 text-xs">
+                        <td className="py-3 text-right font-mono text-slate-600 dark:text-slate-400 text-xs">
                           {row.orders}
                         </td>
-                        <td className="py-2.5 text-right text-xs">
+                        <td className="py-3 text-right text-xs">
                           <div className="flex items-center justify-end gap-2">
                             <div className="w-14 sm:w-20 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                               <div
