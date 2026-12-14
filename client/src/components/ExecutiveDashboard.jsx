@@ -642,188 +642,88 @@ export default function ExecutiveDashboard({
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 3. ROW 2: 2-COLUMN GRID (LEFT: REGIONAL & CHANNEL; RIGHT: TREND,   */}
-      {/*    PRODUCTS & SIGNALS)                                             */}
+      {/* 3. ROW 2A: REGIONAL PERFORMANCE & SALES REVENUE TREND               */}
       {/* ─────────────────────────────────────────────────────────────────── */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* LEFT COLUMN: 5 COLS (Regional Performance & Sales by Channel) */}
-        <div className="lg:col-span-5 flex flex-col gap-5">
-          {/* 1. Regional Performance Card */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between shrink-0">
-            <div>
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFF1F3] dark:bg-[#2B0B1B] text-[#D91542] dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
-                    <Globe className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-                      Regional Performance
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      Top regions by sales volume and share.
-                    </p>
-                  </div>
+        {/* LEFT COLUMN: 5 COLS (Regional Performance) */}
+        <div className="lg:col-span-5 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFF1F3] dark:bg-[#2B0B1B] text-[#D91542] dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
+                  <Globe className="h-4 w-4" />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('/reports')}
-                  className="rz-btn-view-details"
-                  title="View regional reports"
-                >
-                  <span>View Details</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
+                    Regional Performance
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Top regions by sales volume and share.
+                  </p>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => navigate('/reports')}
+                className="rz-btn-view-details"
+                title="View regional reports"
+              >
+                <span>View Details</span>
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
 
-              {/* Progress Bar List matching reference design */}
-              {(() => {
-                const REGION_BAR_COLORS = [
-                  'bg-rose-700 dark:bg-rose-600',
-                  'bg-rose-600 dark:bg-rose-500',
-                  'bg-rose-600 dark:bg-rose-500',
-                  'bg-rose-500 dark:bg-rose-400',
-                  'bg-rose-300 dark:bg-rose-700/60'
-                ];
-                return (
-                  <div className="mt-4 space-y-3">
-                    {regionalData.length === 0 ? (
-                      <div className="py-8 text-center text-slate-400 dark:text-slate-500 text-sm">
-                        No regional distribution available for this dataset.
-                      </div>
-                    ) : (
-                      regionalData.slice(0, 5).map((item, idx) => (
-                        <div key={item.region || idx} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs sm:text-sm">
-                            <span className="font-semibold text-slate-700 dark:text-slate-300">{item.region}</span>
-                            <div className="flex items-center gap-2">
-                              <span className="font-bold text-slate-900 dark:text-slate-100 font-mono">
-                                {formatCurrency(item.revenue)}
-                              </span>
-                              <span className="text-slate-400 dark:text-slate-500 font-mono text-xs w-9 text-right">
-                                {item.share}%
-                              </span>
-                            </div>
-                          </div>
-                          <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all duration-500 ${REGION_BAR_COLORS[idx % REGION_BAR_COLORS.length]}`}
-                              style={{ width: `${item.relativeWidth}%` }}
-                            />
+            {/* Progress Bar List matching reference design */}
+            {(() => {
+              const REGION_BAR_COLORS = [
+                'bg-rose-700 dark:bg-rose-600',
+                'bg-rose-600 dark:bg-rose-500',
+                'bg-rose-600 dark:bg-rose-500',
+                'bg-rose-500 dark:bg-rose-400',
+                'bg-rose-300 dark:bg-rose-700/60'
+              ];
+              return (
+                <div className="mt-4 space-y-3">
+                  {regionalData.length === 0 ? (
+                    <div className="py-8 text-center text-slate-400 dark:text-slate-500 text-sm">
+                      No regional distribution available for this dataset.
+                    </div>
+                  ) : (
+                    regionalData.slice(0, 5).map((item, idx) => (
+                      <div key={item.region || idx} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs sm:text-sm">
+                          <span className="font-semibold text-slate-700 dark:text-slate-300">{item.region}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-slate-900 dark:text-slate-100 font-mono">
+                              {formatCurrency(item.revenue)}
+                            </span>
+                            <span className="text-slate-400 dark:text-slate-500 font-mono text-xs w-9 text-right">
+                              {item.share}%
+                            </span>
                           </div>
                         </div>
-                      ))
-                    )}
-                  </div>
-                );
-              })()}
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-              <span>{regionalData.length || 5} active geographic territories</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-300">100% telemetry coverage</span>
-            </div>
+                        <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${REGION_BAR_COLORS[idx % REGION_BAR_COLORS.length]}`}
+                            style={{ width: `${item.relativeWidth}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              );
+            })()}
           </div>
 
-          {/* 2. Sales by Channel Card (Extends to align bottom with Decision Signals) */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex-1 flex flex-col justify-between">
-            <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 shrink-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFF1F3] dark:bg-[#2B0B1B] text-[#D91542] dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
-                    <Network className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-                      Sales by Channel
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      Channel-wise revenue distribution.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('/reports')}
-                  className="rz-btn-view-details"
-                  title="View channel reports"
-                >
-                  <span>View Details</span>
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
-
-              {/* Donut and Legend matching reference design (Enlarged proportionately) */}
-              {channelData.length === 0 ? (
-                <div className="py-12 flex-1 flex items-center justify-center text-center text-slate-400 dark:text-slate-500 text-sm">
-                  No channel breakdown available for this dataset.
-                </div>
-              ) : (
-                <div className="mt-4 flex flex-col items-center">
-                  {/* Concentric Donut Chart - Enlarged proportionally */}
-                  <div className="relative flex items-center justify-center h-52 w-52 sm:h-56 sm:w-56 shrink-0 mx-auto my-1">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={channelData}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={62}
-                          outerRadius={88}
-                          paddingAngle={2.5}
-                          dataKey="value"
-                        >
-                          {channelData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
-                          ))}
-                        </Pie>
-                      </PieChart>
-                    </ResponsiveContainer>
-                    {/* Center Text with Real Total Revenue */}
-                    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                      <span className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 font-sans tracking-tight">
-                        {kpiData?.totalSales !== undefined && kpiData?.totalSales !== null
-                          ? formatCurrency(kpiData.totalSales)
-                          : '₹57.9L'}
-                      </span>
-                      <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">Total Revenue</span>
-                    </div>
-                  </div>
-
-                  {/* Channel Legend List matching reference design (24px spacing, no stretched mt-auto gap) */}
-                  <div className="space-y-2.5 w-full mt-6">
-                    {channelData.map(c => (
-                      <div
-                        key={c.name}
-                        className="flex items-center justify-between text-xs sm:text-sm py-1 border-b border-slate-50 dark:border-slate-800/40 last:border-b-0"
-                      >
-                        <div className="flex items-center gap-2 min-w-0 pr-2">
-                          <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
-                          <span className="text-slate-700 dark:text-slate-300 font-medium truncate" title={c.name}>
-                            {c.name}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2.5 shrink-0 ml-auto">
-                          <span className="text-slate-400 dark:text-slate-500 font-mono text-xs">
-                            {c.share}%
-                          </span>
-                          <span className="font-bold text-slate-900 dark:text-slate-100 font-mono text-xs sm:text-sm">
-                            {formatCurrency(c.value)}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span>{regionalData.length || 5} active geographic territories</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">100% telemetry coverage</span>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: 7 COLS (Sales Revenue Trend, Top Products, Decision Signals) */}
-        <div className="lg:col-span-7 space-y-5">
-          {/* 1. Sales Revenue Trend Card */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        {/* RIGHT COLUMN: 7 COLS (Sales Revenue Trend) */}
+        <div className="lg:col-span-7 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2.5">
@@ -1011,226 +911,354 @@ export default function ExecutiveDashboard({
               </div>
             </div>
           </div>
+      </section>
 
-          {/* 2. Top Performing Products Card */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xs">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
-                  <Package className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-                    Top Performing Products
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Revenue by product category.
-                  </p>
-                </div>
+      {/* ─────────────────────────────────────────────────────────────────── */}
+      {/* 4. ROW 2B: SALES BY CHANNEL (FIT TO CONTENT) & TOP PERFORMING       */}
+      {/*    PRODUCTS                                                         */}
+      {/* ─────────────────────────────────────────────────────────────────── */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* LEFT COLUMN: 4 COLS (Revenue / Sales by Channel - Fit Height) */}
+        <div className="lg:col-span-4 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] self-start">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F3] dark:bg-[#2B0B1B] text-[#D91542] dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
+                <Network className="h-4 w-4" />
               </div>
-              <button
-                type="button"
-                onClick={() => navigate('/datasets')}
-                className="rz-btn-view-details"
-                title="View product performance in datasets"
-              >
-                <span>View Details</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
+              <div className="min-w-0">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight truncate">
+                  Sales by Channel
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                  Channel-wise revenue distribution.
+                </p>
+              </div>
             </div>
-
-            {/* Products Table with Red Indicator Bar and Red Horizontal Share Bar */}
-            <div className="mt-3 overflow-x-auto">
-              {productsData.length === 0 ? (
-                <div className="py-6 text-center text-slate-400 dark:text-slate-500 text-sm">
-                  No product performance data available.
-                </div>
-              ) : (
-                <table className="w-full text-left text-xs min-w-[320px]">
-                  <thead>
-                    <tr className="border-b border-slate-100 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      <th className="pb-2">PRODUCT</th>
-                      <th className="pb-2 text-right">REVENUE</th>
-                      <th className="pb-2 text-right">ORDERS</th>
-                      <th className="pb-2 text-right">SHARES</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {productsData.slice(0, 5).map((row, idx) => {
-                      const sharePct = parseFloat(row.percentage) || 25;
-                      return (
-                        <tr key={row.product || idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
-                          <td className="py-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                            <div className="flex items-center gap-2">
-                              <span className="w-1 h-3 rounded-full bg-rose-600 shrink-0" />
-                              <span className="truncate max-w-[120px] sm:max-w-[160px]">{row.product}</span>
-                            </div>
-                          </td>
-                          <td className="py-2 text-right font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
-                            {formatCurrency(row.revenue)}
-                          </td>
-                          <td className="py-2 text-right font-mono text-slate-600 dark:text-slate-400 text-xs">
-                            {row.orders}
-                          </td>
-                          <td className="py-2 text-right text-xs">
-                            <div className="flex items-center justify-end gap-2">
-                              <div className="w-12 sm:w-16 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                <div
-                                  className="h-full bg-rose-600 rounded-full transition-all"
-                                  style={{ width: `${Math.min(sharePct * 3, 100)}%` }}
-                                />
-                              </div>
-                              <span className="font-mono text-slate-600 dark:text-slate-400 font-medium text-[11px] w-9 text-right">
-                                {row.percentage}
-                              </span>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              )}
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/reports')}
+              className="rz-btn-view-details shrink-0 whitespace-nowrap"
+              title="View channel reports"
+            >
+              <span>View Details</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
           </div>
 
-          {/* 3. Decision Signals Card */}
-          <div className="bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
-                  <Lightbulb className="h-4 w-4" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-                    Decision Signals
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Live operational insights.
-                  </p>
+          {channelData.length === 0 ? (
+            <div className="py-10 flex items-center justify-center text-center text-slate-400 dark:text-slate-500 text-sm">
+              No channel breakdown available for this dataset.
+            </div>
+          ) : (
+            <div className="mt-3 flex flex-col items-center">
+              <div className="relative flex items-center justify-center h-44 w-44 sm:h-48 sm:w-48 shrink-0 mx-auto">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={channelData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={54}
+                      outerRadius={78}
+                      paddingAngle={2.5}
+                      dataKey="value"
+                    >
+                      {channelData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                  <span className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 font-sans tracking-tight">
+                    {kpiData?.totalSales !== undefined && kpiData?.totalSales !== null
+                      ? formatCurrency(kpiData.totalSales)
+                      : '₹57.9L'}
+                  </span>
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium mt-0.5">Total Revenue</span>
                 </div>
               </div>
-              <span className="flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live
-              </span>
-            </div>
 
-            {/* Filter Pills if signals present */}
-            {decisionSignals.length > 0 && (
-              <div className="flex items-center gap-1.5 my-2.5 overflow-x-auto pb-0.5">
-                <button
-                  type="button"
-                  onClick={() => setSignalTab('all')}
-                  className={`h-6 px-2.5 rounded-full text-[11px] font-semibold transition cursor-pointer shrink-0 ${
-                    signalTab === 'all'
-                      ? 'bg-rose-600 text-white font-bold'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-                  }`}
-                >
-                  All ({decisionSignals.length})
-                </button>
-                {availableSignalCategories.map(cat => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSignalTab(cat)}
-                    className={`h-6 px-2.5 rounded-full text-[11px] font-semibold capitalize transition cursor-pointer shrink-0 ${
-                      signalTab === cat
-                        ? 'bg-rose-600 text-white font-bold'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-                    }`}
+              <div className="space-y-2 w-full mt-3">
+                {channelData.map(c => (
+                  <div
+                    key={c.name}
+                    className="flex items-center justify-between text-xs sm:text-sm py-1 border-b border-slate-50 dark:border-slate-800/40 last:border-b-0"
                   >
-                    {cat === 'relationship' ? 'Correlations' : cat} ({decisionSignals.filter(s => (s.type || s.severity || 'general').toLowerCase() === cat).length})
-                  </button>
+                    <div className="flex items-center gap-2 min-w-0 pr-2">
+                      <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                      <span className="text-slate-700 dark:text-slate-300 font-medium truncate" title={c.name}>
+                        {c.name}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0 ml-auto">
+                      <span className="text-slate-400 dark:text-slate-500 font-mono text-xs">
+                        {c.share}%
+                      </span>
+                      <span className="font-bold text-slate-900 dark:text-slate-100 font-mono text-xs sm:text-sm">
+                        {formatCurrency(c.value)}
+                      </span>
+                    </div>
+                  </div>
                 ))}
               </div>
-            )}
+            </div>
+          )}
+        </div>
 
-            {/* Body matching reference design */}
-            <div className="mt-4">
-              {decisionSignals.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-8 text-center space-y-2">
-                  <Lightbulb className="h-7 w-7 text-slate-300 dark:text-slate-600" />
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">No decision signals available</p>
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500 max-w-[240px]">
-                    Run an analytical query to generate actionable operational signals.
-                  </p>
-                  {onGenerateSignals && (
-                    <Button
-                      variant="secondary"
-                      onClick={onGenerateSignals}
-                      loading={isSignalsLoading}
-                      className="h-7 text-xs font-semibold px-2.5 mt-2"
-                    >
-                      <Sparkles className="h-3 w-3 text-rose-600 dark:text-rose-400" />
-                      <span>Generate Signals</span>
-                    </Button>
-                  )}
-                </div>
-              ) : (
-                <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
-                  {filteredSignals.map(sig => {
-                    const isPositive = sig.severity === 'positive' || sig.type === 'growth' || sig.type === 'trend';
-                    const isWarning = sig.severity === 'warning' || sig.type === 'risk';
-                    const isCritical = sig.severity === 'critical' || sig.priority === 'critical';
+        {/* RIGHT COLUMN: 8 COLS (Top Performing Products Card) */}
+        <div className="lg:col-span-8 bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xs">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2B0B1B] text-rose-600 dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
+                <Package className="h-4 w-4" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
+                  Top Performing Products
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Revenue by product category.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/datasets')}
+              className="rz-btn-view-details"
+              title="View product performance in datasets"
+            >
+              <span>View Details</span>
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
 
+          <div className="mt-3 overflow-x-auto">
+            {productsData.length === 0 ? (
+              <div className="py-6 text-center text-slate-400 dark:text-slate-500 text-sm">
+                No product performance data available.
+              </div>
+            ) : (
+              <table className="w-full text-left text-xs min-w-[320px]">
+                <thead>
+                  <tr className="border-b border-slate-100 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                    <th className="pb-2">PRODUCT</th>
+                    <th className="pb-2 text-right">REVENUE</th>
+                    <th className="pb-2 text-right">ORDERS</th>
+                    <th className="pb-2 text-right">SHARES</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {productsData.slice(0, 5).map((row, idx) => {
+                    const sharePct = parseFloat(row.percentage) || 25;
                     return (
-                      <div
-                        key={sig.id}
-                        className="p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:hover:border-slate-700 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition flex items-start gap-2.5"
-                      >
-                        <div
-                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                            isPositive
-                              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400'
-                              : isCritical
-                              ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400'
-                              : isWarning
-                              ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400'
-                              : 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400'
-                          }`}
-                        >
-                          {isPositive ? (
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          ) : isCritical || isWarning ? (
-                            <AlertTriangle className="h-3.5 w-3.5" />
-                          ) : (
-                            <Sparkles className="h-3.5 w-3.5" />
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 break-words leading-snug">
-                              {sig.title}
-                            </h4>
-                            <span
-                              className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full border shrink-0 ${
-                                isPositive
-                                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200'
-                                  : isCritical
-                                  ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200'
-                                  : isWarning
-                                  ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200'
-                                  : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200'
-                              }`}
-                            >
-                              {sig.evidence?.delta !== undefined
-                                ? `${sig.evidence.delta >= 0 ? '+' : ''}${(sig.evidence.delta * 100).toFixed(1)}%`
-                                : sig.priority || sig.type}
+                      <tr key={row.product || idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
+                        <td className="py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                          <div className="flex items-center gap-2">
+                            <span className="w-1 h-3 rounded-full bg-rose-600 shrink-0" />
+                            <span className="truncate max-w-[160px] sm:max-w-[240px]">{row.product}</span>
+                          </div>
+                        </td>
+                        <td className="py-2.5 text-right font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
+                          {formatCurrency(row.revenue)}
+                        </td>
+                        <td className="py-2.5 text-right font-mono text-slate-600 dark:text-slate-400 text-xs">
+                          {row.orders}
+                        </td>
+                        <td className="py-2.5 text-right text-xs">
+                          <div className="flex items-center justify-end gap-2">
+                            <div className="w-14 sm:w-20 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                              <div
+                                className="h-full bg-rose-600 rounded-full transition-all"
+                                style={{ width: `${Math.min(sharePct * 3, 100)}%` }}
+                              />
+                            </div>
+                            <span className="font-mono text-slate-600 dark:text-slate-400 font-medium text-[11px] w-10 text-right">
+                              {row.percentage}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed line-clamp-2">
-                            {sig.summary || sig.description}
-                          </p>
-                        </div>
-                      </div>
+                        </td>
+                      </tr>
                     );
                   })}
-                </div>
-              )}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────────── */}
+      {/* 5. ROW 2C: FULL-WIDTH DECISION SIGNALS (LIVE GENERATED INSIGHTS)    */}
+      {/* ─────────────────────────────────────────────────────────────────── */}
+      <section className="w-full bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2B0B1B] text-rose-600 dark:text-[#FB7185] border border-rose-200/80 dark:border-[#BE123C]">
+              <Lightbulb className="h-4 w-4" />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
+                Decision Signals
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Operational insights and suggested next steps.
+              </p>
             </div>
           </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {onGenerateSignals && (
+              <Button
+                variant="secondary"
+                onClick={onGenerateSignals}
+                loading={isSignalsLoading}
+                className="h-7 text-[11px] font-semibold px-2.5"
+              >
+                <Sparkles className="h-3 w-3 text-rose-600 dark:text-rose-400" />
+                <span>Refresh Signals</span>
+              </Button>
+            )}
+            <span className="flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live Insights
+            </span>
+          </div>
+        </div>
+
+        {/* Category Filter Pills if signals present */}
+        {decisionSignals.length > 0 && (
+          <div className="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1">
+            <button
+              type="button"
+              onClick={() => setSignalTab('all')}
+              className={`h-6 px-2.5 rounded-full text-[11px] font-semibold transition cursor-pointer shrink-0 ${
+                signalTab === 'all'
+                  ? 'bg-rose-600 text-white font-bold'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+              }`}
+            >
+              All ({decisionSignals.length})
+            </button>
+            {availableSignalCategories.map(cat => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSignalTab(cat)}
+                className={`h-6 px-2.5 rounded-full text-[11px] font-semibold capitalize transition cursor-pointer shrink-0 ${
+                  signalTab === cat
+                    ? 'bg-rose-600 text-white font-bold'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                {cat === 'relationship' ? 'Correlations' : cat} ({decisionSignals.filter(s => (s.type || s.severity || 'general').toLowerCase() === cat).length})
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Full-Width 3-Column Signals Grid */}
+        <div className="mt-4">
+          {decisionSignals.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-8 text-center space-y-2">
+              <Lightbulb className="h-7 w-7 text-slate-300 dark:text-slate-600" />
+              <p className="text-xs font-bold text-slate-800 dark:text-slate-200">No decision signals available</p>
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 max-w-[320px]">
+                Run an analytical query or generate insights to surface actionable operational signals across your dataset.
+              </p>
+              {onGenerateSignals && (
+                <Button
+                  variant="secondary"
+                  onClick={onGenerateSignals}
+                  loading={isSignalsLoading}
+                  className="h-8 text-xs font-semibold px-3 mt-2"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+                  <span>Generate Signals</span>
+                </Button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {filteredSignals.slice(0, 6).map(sig => {
+                const isPositive = sig.severity === 'positive' || sig.type === 'growth' || sig.type === 'trend';
+                const isWarning = sig.severity === 'warning' || sig.type === 'risk';
+                const isCritical = sig.severity === 'critical' || sig.priority === 'critical';
+                const catLabel = (sig.category || sig.type || sig.severity || 'Operational Signal')
+                  .replace(/_/g, ' ')
+                  .toUpperCase();
+                const targetPath = sig.actionUrl
+                  || (isCritical || isWarning ? '/alerts' : sig.type === 'forecast' ? '/forecasts' : '/ai-insights');
+
+                return (
+                  <div
+                    key={sig.id}
+                    className="p-4 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-[#0D1424]/70 hover:border-rose-200/80 dark:hover:border-rose-900/50 transition flex items-start gap-3"
+                  >
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                        isPositive
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-900/50'
+                          : isCritical || isWarning
+                          ? 'bg-rose-50 dark:bg-[#2B0B1B] text-rose-600 dark:text-[#FB7185] border-rose-200/70 dark:border-rose-900/60'
+                          : 'bg-rose-50 dark:bg-[#2B0B1B] text-rose-600 dark:text-[#FB7185] border-rose-200/70 dark:border-rose-900/60'
+                      }`}
+                    >
+                      {isPositive ? (
+                        <ArrowUpRight className="h-4 w-4" />
+                      ) : isCritical || isWarning ? (
+                        <AlertTriangle className="h-4 w-4" />
+                      ) : (
+                        <Sparkles className="h-4 w-4" />
+                      )}
+                    </div>
+
+                    <div className="flex-1 min-w-0 flex flex-col justify-between h-full">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold tracking-wider text-rose-600 dark:text-[#FB7185] truncate">
+                            {catLabel}
+                          </span>
+                          <span
+                            className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full border shrink-0 ${
+                              isPositive
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/60'
+                                : isCritical
+                                ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/60'
+                                : isWarning
+                                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-900/60'
+                                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/60'
+                            }`}
+                          >
+                            {sig.evidence?.delta !== undefined
+                              ? `${sig.evidence.delta >= 0 ? '+' : ''}${(sig.evidence.delta * 100).toFixed(1)}%`
+                              : sig.priority || sig.type || 'Live'}
+                          </span>
+                        </div>
+                        <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 break-words leading-snug mt-1">
+                          {sig.title}
+                        </h4>
+                        <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed line-clamp-2">
+                          {sig.summary || sig.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-3">
+                        <button
+                          type="button"
+                          onClick={() => navigate(targetPath)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 dark:bg-[#2B0B1B] text-rose-700 dark:text-[#FDA4AF] border border-rose-200/80 dark:border-rose-900/60 hover:bg-rose-100 dark:hover:bg-[#3A1425] transition cursor-pointer"
+                        >
+                          <span>{sig.actionLabel || 'Explore Signal'}</span>
+                          <ChevronRight className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 

@@ -2135,33 +2135,52 @@ export default function SettingsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="font-bold text-slate-700">Table Data Density</label>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleSavePreferences({ ...preferences, tableDensity: 'comfortable' })}
-                  className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                    preferences.tableDensity === 'comfortable'
-                      ? 'border-rose-600 bg-rose-50/50 text-rose-900 font-bold'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-medium'
-                  }`}
-                >
-                  <span className="block text-xs">Comfortable (Standard)</span>
-                  <span className="text-[11px] text-slate-500 font-normal">Spacious row heights with optimal scanning room</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleSavePreferences({ ...preferences, tableDensity: 'compact' })}
-                  className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                    preferences.tableDensity === 'compact'
-                      ? 'border-rose-600 bg-rose-50/50 text-rose-900 font-bold'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-medium'
-                  }`}
-                >
-                  <span className="block text-xs">Compact (High Density)</span>
-                  <span className="text-[11px] text-slate-500 font-normal">Reduced padding for high-volume tabular audit</span>
-                </button>
+              <label className="block font-bold text-slate-700 dark:text-slate-200">Table Data Density</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+                {[
+                  {
+                    id: 'comfortable',
+                    title: 'Comfortable (Standard)',
+                    description: 'Spacious row heights with optimal scanning room'
+                  },
+                  {
+                    id: 'compact',
+                    title: 'Compact (High Density)',
+                    description: 'Reduced padding for high-volume tabular audit'
+                  }
+                ].map(option => {
+                  const isSelected = preferences.tableDensity === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSavePreferences({ ...preferences, tableDensity: option.id })}
+                      className={`h-full w-full p-4 rounded-xl border text-left transition cursor-pointer flex items-center justify-between gap-4 ${
+                        isSelected
+                          ? 'border-rose-600 bg-rose-50/70 dark:border-[#E11D48] dark:bg-[#240F1B] shadow-2xs'
+                          : 'border-slate-200 bg-white hover:bg-slate-50 dark:border-[#334155] dark:bg-[#0D1424] dark:hover:bg-[#131C31]'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <span className="block text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                          {option.title}
+                        </span>
+                        <span className="block text-xs text-slate-600 dark:text-slate-300 font-normal mt-1 leading-relaxed">
+                          {option.description}
+                        </span>
+                      </div>
+                      <span
+                        className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 transition ${
+                          isSelected
+                            ? 'bg-rose-600 dark:bg-[#E11D48] text-white'
+                            : 'border-2 border-slate-300 dark:border-slate-500 bg-transparent'
+                        }`}
+                      >
+                        {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

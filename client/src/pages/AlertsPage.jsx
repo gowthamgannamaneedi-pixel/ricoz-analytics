@@ -418,63 +418,68 @@ export default function AlertsPage() {
         </div>
       </div>
 
-      {/* Operational Summary Cards */}
+      {/* Operational Summary Cards (aligned with KPI card architecture) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-        {/* Card 1: Active Rules */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-[#334155] bg-white dark:bg-[#111827] p-6 sm:p-7 min-h-[148px] shadow-2xs transition hover:shadow-md flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8] uppercase tracking-wider">Active Alert Rules</span>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2A1422] text-rose-600 dark:text-[#FB7185] border border-rose-100 dark:border-rose-900/40 shrink-0">
-              <Bell className="h-5 w-5" />
+        {[
+          {
+            key: 'active',
+            label: 'Active Alert Rules',
+            value: summary.activeRules,
+            subtitle: 'Rules monitored by scheduler',
+            Icon: Bell,
+            highlightBorder: false
+          },
+          {
+            key: 'open',
+            label: 'Open Incidents',
+            value: summary.openIncidents,
+            subtitle: 'Triggered & Acknowledged',
+            Icon: Flame,
+            highlightBorder: true
+          },
+          {
+            key: 'critical',
+            label: 'Critical Severity Rules',
+            value: summary.criticalAlerts,
+            subtitle: 'High-priority operational rules',
+            Icon: ShieldAlert,
+            highlightBorder: false
+          },
+          {
+            key: 'resolved',
+            label: 'Resolved MTD',
+            value: summary.resolvedMtd,
+            subtitle: 'Incidents resolved this month',
+            Icon: CheckCircle2,
+            highlightBorder: false
+          }
+        ].map(({ key, label, value, subtitle, Icon, highlightBorder }) => (
+          <div
+            key={key}
+            className={`rounded-2xl border ${
+              highlightBorder
+                ? 'border-rose-200/90 dark:border-rose-900/60 ring-1 ring-rose-500/10'
+                : 'border-slate-200/90 dark:border-slate-800'
+            } bg-white dark:bg-slate-900 p-6 sm:p-7 min-h-[148px] shadow-2xs transition hover:shadow-md flex flex-col justify-between`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="h-12 w-12 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/80 flex items-center justify-center shrink-0">
+                <Icon className="h-6 w-6" />
+              </div>
+            </div>
+            <div className="mt-4">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">
+                {label}
+              </span>
+              <p className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-sans">
+                {value}
+              </p>
+              <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                {subtitle}
+              </p>
             </div>
           </div>
-          <div>
-            <p className="mt-3 text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-sans">{summary.activeRules}</p>
-            <p className="mt-1 text-xs text-slate-400 dark:text-[#94A3B8]">Rules monitored by scheduler</p>
-          </div>
-        </div>
-
-        {/* Card 2: Open Incidents (Issue 13: restrained dark-red surface) */}
-        <div className="rounded-2xl border border-rose-200/90 dark:border-rose-900/60 bg-rose-50/40 dark:bg-[#2A1422] p-6 sm:p-7 min-h-[148px] shadow-2xs transition hover:shadow-md flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-rose-700 dark:text-[#FDA4AF] uppercase tracking-wider">Open Incidents</span>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 dark:bg-[#1E293B] text-rose-600 dark:text-[#FB7185] border border-rose-200/80 dark:border-rose-900/60 shrink-0">
-              <Flame className="h-5 w-5" />
-            </div>
-          </div>
-          <div>
-            <p className="mt-3 text-3xl font-extrabold text-rose-900 dark:text-[#FDA4AF] tracking-tight font-sans">{summary.openIncidents}</p>
-            <p className="mt-1 text-xs text-rose-600/80 dark:text-[#FDA4AF]/80">Triggered & Acknowledged</p>
-          </div>
-        </div>
-
-        {/* Card 3: Critical Alerts */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-[#334155] bg-white dark:bg-[#111827] p-6 sm:p-7 min-h-[148px] shadow-2xs transition hover:shadow-md flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8] uppercase tracking-wider">Critical Severity Rules</span>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2A1422] text-rose-600 dark:text-[#FB7185] border border-rose-100 dark:border-rose-900/40 shrink-0">
-              <ShieldAlert className="h-5 w-5" />
-            </div>
-          </div>
-          <div>
-            <p className="mt-3 text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-sans">{summary.criticalAlerts}</p>
-            <p className="mt-1 text-xs text-slate-400 dark:text-[#94A3B8]">High-priority operational rules</p>
-          </div>
-        </div>
-
-        {/* Card 4: Resolved MTD */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-[#334155] bg-white dark:bg-[#111827] p-6 sm:p-7 min-h-[148px] shadow-2xs transition hover:shadow-md flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500 dark:text-[#94A3B8] uppercase tracking-wider">Resolved MTD</span>
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 dark:bg-[#2A1422] text-rose-600 dark:text-[#FB7185] border border-rose-100 dark:border-rose-900/40 shrink-0">
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
-          </div>
-          <div>
-            <p className="mt-3 text-3xl font-extrabold text-slate-900 dark:text-[#F8FAFC] tracking-tight font-sans">{summary.resolvedMtd}</p>
-            <p className="mt-1 text-xs text-slate-400 dark:text-[#94A3B8]">Incidents resolved this month</p>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Main Tabs Navigation & Search Bar (Issue 13: approved red-underline active tab) */}

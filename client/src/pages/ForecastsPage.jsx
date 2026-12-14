@@ -901,11 +901,11 @@ export default function ForecastsPage() {
             </div>
 
             {/* 6. Confidence Interval (Segmented buttons) */}
-            <div className="space-y-1.5 pt-1">
+            <div className="space-y-2 pt-1 pb-3">
               <label className="block text-xs font-bold text-slate-800 dark:text-[#CBD5E1]">
                 Confidence Interval
               </label>
-              <div className="grid grid-cols-4 gap-1.5 mt-1">
+              <div className="grid grid-cols-4 gap-1.5 mt-1.5">
                 {[0.80, 0.90, 0.95, 0.99].map(lvl => (
                   <button
                     key={lvl}
@@ -925,7 +925,7 @@ export default function ForecastsPage() {
             </div>
 
             {/* 7. Anomaly Detection Toggle & Sensitivity */}
-            <div className="pt-2 border-t border-slate-100 dark:border-[#334155] space-y-3">
+            <div className="pt-4 mt-1 border-t border-slate-100 dark:border-[#334155] space-y-3">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-1.5">
