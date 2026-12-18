@@ -766,3 +766,296 @@ html.dark .shadow-xl {
 .safe-bottom {
   padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
 }
+
+/* ─── Floating Hero / Landing Video Preview & Glowing Watch Button (BabyJet-inspired) ─── */
+@property --rz-turn {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.rz-colors {
+  --rz-ring: conic-gradient(
+    from var(--rz-turn),
+    #7C0B1E,
+    #E11D48,
+    #FB7185,
+    #F59E0B,
+    #EBB98A,
+    #BE123C,
+    #7C0B1E
+  );
+  --rz-fill: #FFFFFF;
+  position: relative;
+  animation: rz-turn 4s linear infinite;
+}
+
+html.dark .rz-colors {
+  --rz-fill: #0F172A;
+}
+
+.rz-colors::before,
+.rz-colors::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--rz-ring);
+}
+
+.rz-colors::after {
+  inset: -6px;
+  filter: blur(14px);
+  opacity: 0.72;
+}
+
+.rz-watch {
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px 0 6px;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rz-watch::before {
+  inset: 0;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--rz-fill), var(--rz-fill)) padding-box, var(--rz-ring) border-box;
+}
+
+.rz-watch::after {
+  inset: 2px;
+  z-index: -2;
+  filter: blur(9px);
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.rz-watch:hover::after {
+  opacity: 1;
+}
+
+.rz-watch:focus-visible {
+  outline: 3px solid #E11D48;
+  outline-offset: 3px;
+}
+
+.rz-watch-icon {
+  width: 26px;
+  height: 26px;
+  padding-left: 2px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  animation: rz-hue 7s linear infinite, rz-beat 1.8s ease-in-out infinite;
+}
+
+.rz-mini {
+  position: fixed;
+  right: 24px;
+  bottom: 26px;
+  z-index: 50;
+  width: 332px;
+  animation: rz-in 1.25s cubic-bezier(0.2, 0.9, 0.3, 1) 0.6s both;
+}
+
+.rz-float {
+  isolation: isolate;
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(60, 8, 22, 0.34);
+  animation: rz-turn 4s linear infinite, rz-float 6s ease-in-out 2s infinite;
+}
+
+.rz-float::after {
+  animation: rz-glow 2s ease-in-out infinite;
+}
+
+.rz-mini:hover .rz-float,
+.rz-mini:focus-within .rz-float {
+  animation-play-state: running, paused;
+}
+
+.rz-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 4px 4px 14px;
+  color: #FFFFFF;
+  background: #3B0A14;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.rz-mini .rz-bar {
+  border-radius: 16px 16px 0 0;
+}
+
+.rz-bar span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rz-bar button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.rz-bar button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rz-bar button:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: -3px;
+}
+
+.rz-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+  background: #23060D;
+  cursor: pointer;
+}
+
+.rz-screen video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rz-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  padding-left: 3px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #7C0B1E;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.rz-screen:hover .rz-play {
+  opacity: 1 !important;
+  transform: scale(1.06);
+}
+
+.rz-large-dialog {
+  width: min(1120px, 94vw, calc((100vh - 110px) * 16 / 9));
+  border-radius: 18px;
+  overflow: hidden;
+  background: #2B0710;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  animation: rz-grow 0.25s ease-out;
+  transform-origin: 100% 100%;
+}
+
+.rz-large-dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0B0407;
+}
+
+@media (max-width: 700px) {
+  .rz-mini {
+    right: 14px;
+    bottom: 16px;
+    width: 184px;
+  }
+  .rz-mini .rz-bar {
+    padding: 0 2px;
+  }
+  .rz-mini .rz-bar span {
+    display: none;
+  }
+  .rz-play {
+    transform: scale(0.78);
+  }
+}
+
+@keyframes rz-turn {
+  to { --rz-turn: 360deg; }
+}
+
+@keyframes rz-in {
+  0% { transform: translate(calc(100% + 60px), -180px) rotate(12deg) scale(0.62); }
+  65% { transform: translate(-18px, 8px) rotate(-2.5deg) scale(1.04); }
+  100% { transform: none; }
+}
+
+@keyframes rz-float {
+  0%, 100% { transform: none; }
+  22% { transform: translateY(-10px) rotate(-0.7deg); }
+  45% { transform: none; }
+  66% { transform: translateY(-10px) rotate(0.7deg); }
+  84% { transform: none; }
+  88% { transform: rotate(-1.8deg) scale(1.02); }
+  92% { transform: rotate(1.8deg) scale(1.02); }
+  96% { transform: rotate(-1deg); }
+}
+
+@keyframes rz-glow {
+  0%, 100% { opacity: 0.48; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes rz-hue {
+  0%, 100% { background: #7C0B1E; }
+  35% { background: #E11D48; }
+  70% { background: #B45309; }
+}
+
+@keyframes rz-beat {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes rz-grow {
+  from { opacity: 0; transform: scale(0.55); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rz-mini,
+  .rz-float,
+  .rz-float::after,
+  .rz-large-dialog,
+  .rz-colors,
+  .rz-watch-icon {
+    animation: none;
+  }
+  .rz-watch-icon {
+    background: #E11D48;
+  }
+}

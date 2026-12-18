@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, 
@@ -29,6 +30,7 @@ import { useAuth } from '../context/AuthContext';
 import { evaluatePasswordStrength } from '../utils/passwordSecurity';
 import ThemeToggle from '../components/ui/ThemeToggle';
 import Logo from '../components/ui/Logo';
+import FloatingVideoWidget, { WatchVideoButton } from '../components/landing/FloatingVideoWidget';
 
 /**
  * OneScore-Inspired Executive Onboarding Experience — RicozAnalytics
@@ -237,6 +239,7 @@ export default function OnboardingPage() {
   const { login, register, verifyOtp, resendOtp } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   // Mode: 'welcome' | 'register' | 'login' | 'verify' | 'provisioning'
   const initialMode = new URLSearchParams(location.search).get('mode') || 
@@ -600,6 +603,11 @@ export default function OnboardingPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          <WatchVideoButton
+            label="Watch video"
+            onClick={() => setIsVideoModalOpen(true)}
+            className="hidden sm:inline-flex !h-8 !text-xs"
+          />
           <div className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-900/40">
             <ShieldCheck className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
             <span>256-Bit SSL</span>
@@ -1403,6 +1411,13 @@ export default function OnboardingPage() {
           RicozAnalytics v1.0.3 · Enterprise Decision Intelligence Suite
         </p>
       </footer>
+
+      <FloatingVideoWidget
+        isModalOpen={isVideoModalOpen}
+        onOpenModal={() => setIsVideoModalOpen(true)}
+        onCloseModal={() => setIsVideoModalOpen(false)}
+        showMini={!Capacitor.isNativePlatform() && view === 'welcome'}
+      />
     </div>
   );
 }

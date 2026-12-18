@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Menu, X, PhoneCall, ChevronRight, Sparkles } from 'lucide-react';
 import ThemeToggle from '../ui/ThemeToggle';
 import Logo from '../ui/Logo';
+import { WatchVideoButton } from './FloatingVideoWidget';
 
-export default function LandingNavbar({ onOpenDemo }) {
+export default function LandingNavbar({ onOpenDemo, onWatchVideo }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -88,6 +89,10 @@ export default function LandingNavbar({ onOpenDemo }) {
           <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
             <ThemeToggle size="sm" />
 
+            {onWatchVideo && (
+              <WatchVideoButton onClick={onWatchVideo} />
+            )}
+
             <button
               type="button"
               onClick={onOpenDemo}
@@ -149,6 +154,17 @@ export default function LandingNavbar({ onOpenDemo }) {
               ))}
 
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2.5">
+                {onWatchVideo && (
+                  <div className="flex justify-center">
+                    <WatchVideoButton
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        onWatchVideo();
+                      }}
+                      className="w-full justify-center"
+                    />
+                  </div>
+                )}
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);

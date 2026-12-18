@@ -14,6 +14,7 @@ import LandingFooter from '../components/landing/LandingFooter';
 import DemoModal from '../components/landing/DemoModal';
 import StorytellingShowcase from '../components/landing/StorytellingShowcase';
 import HorizontalCardShowcase from '../components/landing/HorizontalCardShowcase';
+import FloatingVideoWidget from '../components/landing/FloatingVideoWidget';
 
 /**
  * Public Landing Page for RicozAnalytics
@@ -33,6 +34,7 @@ import HorizontalCardShowcase from '../components/landing/HorizontalCardShowcase
  */
 export default function LandingPage() {
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   const handleOpenDemo = () => {
     setIsDemoModalOpen(true);
@@ -45,7 +47,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 font-sans selection:bg-red-600 selection:text-white transition-colors duration-200">
       {/* 1. Professional Navigation Bar */}
-      <LandingNavbar onOpenDemo={handleOpenDemo} />
+      <LandingNavbar onOpenDemo={handleOpenDemo} onWatchVideo={() => setIsVideoModalOpen(true)} />
 
       <main id="overview" className="overflow-x-clip">
         {/* 2. Hero Section with Headline, CTAs, and Realistic Dashboard Visual */}
@@ -90,6 +92,13 @@ export default function LandingPage() {
 
       {/* Interactive Architecture Consultation / Demo Modal */}
       <DemoModal isOpen={isDemoModalOpen} onClose={handleCloseDemo} />
+
+      {/* Floating Right-Side Walkthrough Preview & Theater Video Modal */}
+      <FloatingVideoWidget
+        isModalOpen={isVideoModalOpen}
+        onOpenModal={() => setIsVideoModalOpen(true)}
+        onCloseModal={() => setIsVideoModalOpen(false)}
+      />
     </div>
   );
 }
